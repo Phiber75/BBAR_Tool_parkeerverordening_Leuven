@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parkeerverordening Leuven – tekstgenerator 4.6</title>
+<style>
+:root{--bg:#fff;--ink:#111;--head:#dcdcdc;--body:#efefef;--inner:#e8e8e8;--line:#cfcfcf;--muted:#6b6b6b;--accent:#1c1c1c;--accent-ink:#fff;--soft:#e2e2e2;--font:Arial,"Helvetica Neue",Helvetica,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px 50px}
+header{border-bottom:1px solid var(--line);margin-bottom:18px}
+header .wrap{padding-bottom:0}
+.hw{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-top:16px;padding-bottom:14px!important}
+.r{text-align:right;font-size:12px}
+.r a{color:var(--muted);text-decoration:none}.r a:hover{color:var(--ink)}
+@media(max-width:700px){.hw{grid-template-columns:1fr;justify-items:center}.r{text-align:center}}
+header img{height:40px;width:auto;max-width:70vw}
+header .t{font-size:16px;font-weight:700;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+h1{font:700 20px/1.25 var(--font);text-transform:uppercase;letter-spacing:.01em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:80ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+section{background:var(--body);padding:0 22px 16px;margin-bottom:10px}
+h2{background:var(--head);margin:0 -22px 14px;padding:14px 22px;font:700 20px/1.3 var(--font);text-transform:uppercase;letter-spacing:.01em}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 3px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:#f7f7f7;border:1px solid var(--line);border-radius:0;padding:8px 10px}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--ink)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:4px 6px 4px 0;font-size:13px;vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
+td input{width:76px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;margin:6px 0}
+.chk input{margin-top:4px}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.sum{background:var(--soft);border:1px solid var(--line);padding:8px 10px;font-size:14px;margin-top:8px}
+#out{min-height:420px;font:14px/1.55 var(--font);white-space:pre-wrap;background:var(--inner)}
+.bar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+button{font:inherit;background:var(--accent);color:var(--accent-ink);border:0;border-radius:0;padding:8px 18px;cursor:pointer}
+button:hover{opacity:.85}
+.stick{position:sticky;top:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap hw">
+<img src="logo.png" alt="BBAR Architecten Leuven" id="logo">
+<span class="t">BBAR Parkeertool</span><span class="r"><a href="https://phiber75.github.io/bbar-startpagina/">&larr; Startpagina</a></span>
+</div></header>
+<script>(function(){var im=document.getElementById("logo");im.onerror=function(){im.onerror=function(){im.replaceWith(document.createTextNode("BBAR Architecten Leuven"))};im.src="https://images.squarespace-cdn.com/content/v1/61b8cff7f7c6be647d53da9a/2b4f66d7-5b56-4f77-b617-09f6b88202fe/Logo+BBAR+Architecten+Leuven.png?format=1500w"}})();</script>
+<div class="wrap">
+<h1>Parkeerverordening Leuven: tekst voor toelichtingsnota</h1>
+<p class="sub">Vul de projectgegevens in. Rechts verschijnt de tekst voor hoofdstuk 4.6, gebaseerd op de herziene verordening (Belgisch Staatsblad 08/05/2023, van kracht 18/05/2023). De tekst blijft bewerkbaar.</p>
+<div class="grid">
+<div>
+<section>
+<h2>Project</h2>
+<label for="adres">Adres of projectnaam</label>
+<input type="text" id="adres" placeholder="bv. Stationstraat 18, Leuven">
+<label for="ingreep">Aard van de aanvraag</label>
+<select id="ingreep">
+<option value="nieuw">Nieuwbouw / herbouw</option>
+<option value="func">Functiewijziging</option>
+<option value="verb" selected>Verbouwing met of zonder volumewijziging</option>
+<option value="won">Wijziging aantal woongelegenheden</option>
+</select>
+<label for="kern">Ligging</label>
+<select id="kern"><option value="1">In het kernwinkelgebied</option><option value="0">Buiten het kernwinkelgebied</option></select>
+<label class="chk"><input type="checkbox" id="kot"><span>Kamers met tijdelijke vergunning (kotmadam-formule): vrijgesteld van autoparkeerplaatsen</span></label>
+</section>
+<section>
+<h2>Aantallen</h2>
+<table id="tbl"><thead><tr><th>Functie</th><th>Aangevraagd</th><th id="oldh">Vergund / vergund geacht</th></tr></thead><tbody></tbody></table>
+<p class="hint">nvo = netto-vloeroppervlakte van de woning of kamer. Studio’s en appartementen vallen onder meergezinswoning. Vergunde toestand wordt enkel gebruikt bij functiewijziging, verbouwing of wijziging van het aantal woongelegenheden. Wederrechtelijk gerealiseerde bestemmingen tellen niet mee als vergund.</p>
+<div class="sum" id="sum"></div>
+</section>
+<section>
+<h2>Realisatie fietsenstallingen</h2>
+<select id="fr">
+<option value="eigen">Op eigen terrein</option>
+<option value="ander" selected>Op ander perceel (max. 100 m in vogelvlucht, art. 6.3)</option>
+<option value="niet">Niet aanleggen, belasting (art. 6.5)</option>
+</select>
+<div id="fanderBox">
+<label for="floc">Locatie van de stalling</label>
+<input type="text" id="floc" placeholder="bv. de parking van het achterliggende appartementsgebouw, bereikbaar via een deur en gang naast nr. 18">
+<label class="chk"><input type="checkbox" id="fak" checked><span>Een akkoord met de eigenaar kan voorgelegd worden</span></label>
+<label class="chk"><input type="checkbox" id="feig"><span>Het perceel is in volle eigendom van de aanvrager</span></label>
+</div>
+</section>
+<section>
+<h2>Realisatie autoparkeerplaatsen</h2>
+<select id="ar">
+<option value="afw" selected>Gemotiveerde afwijking: niet voorzien (art. 6.1)</option>
+<option value="eigen">Op eigen terrein</option>
+<option value="ander">Op ander perceel (max. 1000 m loopafstand, art. 6.2)</option>
+</select>
+<div id="afwBox">
+<label>Argumenten voor de afwijking</label>
+<label class="chk"><input type="checkbox" class="arg" checked><span>Ontsluiting met de wagen is niet mogelijk of niet gewenst</span></label>
+<label class="chk"><input type="checkbox" class="arg" checked><span>Bovengronds parkeren doet afbreuk aan het binnengebied</span></label>
+<label class="chk"><input type="checkbox" class="arg" checked><span>Ondergronds parkeren: toegangshelling heeft even grote impact</span></label>
+<label class="chk"><input type="checkbox" class="arg" checked><span>Gebouw ligt op wandelafstand van alle centrumfuncties</span></label>
+<label class="chk"><input type="checkbox" class="arg" checked><span>Stadsbeleid is gericht op minder privé-parkeren in het centrum</span></label>
+<label class="chk"><input type="checkbox" class="arg" checked><span>Mobiscore: voorzieningen en openbaar vervoer zeer goed bereikbaar</span></label>
+<label for="extra">Eigen argumenten (één per lijn)</label>
+<textarea id="extra" rows="3"></textarea>
+<p class="hint">Art. 6.1: de motivering bevat minstens het ‘Bereikbaarheidsprofiel’ uit het richtlijnenboek MOBER. Een afwijking is geen recht en moet minstens gelijkwaardige kwaliteit bieden.</p>
+</div>
+<div id="aanderBox" class="hidden">
+<label for="aloc">Locatie van de parking</label>
+<input type="text" id="aloc" placeholder="adres en loopafstand">
+</div>
+</section>
+</div>
+<div class="stick">
+<section>
+<h2>Tekst voor de nota</h2>
+<textarea id="out"></textarea>
+<div class="bar"><button id="copy" type="button">Kopieer tekst</button><span id="msg" class="hint" role="status"></span></div>
+</section>
+</div>
+</div>
+</div>
+<script>
+var F=[["mg_s","Meergezinswoning of studio, kleiner dan 60 m² nvo"],["mg_l","Meergezinswoning of studio, 60 m² nvo of groter"],
+["eg_a","Eengezinswoning, aaneengesloten, gevelbreedte < 7 m"],["eg_o","Andere eengezinswoning"],
+["so_s","Sociale woning / SVK, kleiner dan 60 m² nvo"],["so_l","Sociale woning / SVK, 60 m² nvo of groter"],
+["k1_s","Studentenkamer type 1 (met samenwerkingsovereenkomst), < 18 m² nvo"],["k1_l","Studentenkamer type 1, 18 m² nvo of groter"],
+["k2_s","Studentenkamer type 2 (zonder overeenkomst), < 18 m² nvo"],["k2_l","Studentenkamer type 2, 18 m² nvo of groter"]];
+var $=function(i){return document.getElementById(i)};
+var tb=$("tbl").querySelector("tbody");
+F.forEach(function(f){var r=document.createElement("tr");r.innerHTML='<td>'+f[1]+'</td><td><input type="number" min="0" step="1" id="n_'+f[0]+'"></td><td><input type="number" min="0" step="1" id="o_'+f[0]+'"></td>';tb.appendChild(r)});
+var rd=function(x){return Math.floor(x+0.5)};
+function calc(p,kern,kot){
+ var v=function(k){return Math.max(0,parseInt($(p+k).value,10)||0)};
+ var res={car:0,bike:0,det:[],lines:[]};
+ function add(label,n,car,bike){if(n>0){res.car+=car;res.bike+=bike;res.det.push(n+" × "+label+": "+rd(car)+" auto, "+bike+" fiets")}}
+ var s=v("mg_s"),l=v("mg_l"),m=s+l;
+ add("meergezinswoning/studio",m,kern?0:m+Math.ceil(m/3),s*2+l*3);
+ var a=v("eg_a"),o=v("eg_o");
+ add("eengezinswoning",a+o,kern?0:o,(a+o)*3);
+ s=v("so_s");l=v("so_l");
+ add("sociale woning",s+l,kern?0:0.5*(s+l),s*2+l*3);
+ var rooms=v("k1_s")+v("k1_l")+v("k2_s")+v("k2_l"),noCar=kern||kot||rooms<=3;
+ [1,2].forEach(function(t){var sz=t==1?15:5,ks=v("k"+t+"_s"),kl=v("k"+t+"_l");
+  add("studentenkamer type "+t+" (< 18 m²)",ks,noCar?0:Math.ceil(ks/sz),ks);
+  add("studentenkamer type "+t+" (≥ 18 m²)",kl,noCar?0:2*Math.ceil(kl/sz),2*kl)});
+ res.car=rd(res.car);res.rooms=rooms;return res}
+function has(p,k){return (parseInt($(p+k).value,10)||0)>0}
+function list(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" en "+a[a.length-1]}
+function build(){
+ var kern=$("kern").value=="1",kot=$("kot").checked,ing=$("ingreep").value,nieuw=ing=="nieuw";
+ $("oldh").style.visibility=$("tbl").querySelectorAll("[id^=o_]").forEach?(nieuw?"hidden":"visible"):"visible";
+ $("tbl").querySelectorAll("[id^=o_]").forEach(function(e){e.disabled=nieuw;e.style.visibility=nieuw?"hidden":"visible"});
+ var N=calc("n_",kern,kot),O=nieuw?{car:0,bike:0,det:[]}:calc("o_",kern,kot);
+ var car=Math.max(0,N.car-O.car),bike=Math.max(0,N.bike-O.bike),big=Math.floor(bike/10);
+ $("sum").innerHTML="Te voorzien: <b>"+car+" auto</b> en <b>"+bike+" fiets</b>"+(big?" (waarvan "+big+" buitenmaats)":"");
+ var fr=$("fr").value,ar=$("ar").value;
+ $("fanderBox").classList.toggle("hidden",fr!="ander");
+ $("afwBox").classList.toggle("hidden",ar!="afw");$("aanderBox").classList.toggle("hidden",ar!="ander");
+ var T=[],cats=[];
+ if(["mg_s","mg_l"].some(function(k){return has("n_",k)}))cats.push("meergezinswoningen");
+ if(["eg_a","eg_o"].some(function(k){return has("n_",k)}))cats.push("eengezinswoningen");
+ if(["so_s","so_l"].some(function(k){return has("n_",k)}))cats.push("sociale woningen");
+ if(["k1_s","k1_l","k2_s","k2_l"].some(function(k){return has("n_",k)}))cats.push("studentenkamers");
+ var lig=kern?"in het ‘kernwinkelgebied’":"buiten het ‘kernwinkelgebied’";
+ T.push("De ‘Herziening Stedenbouwkundige Verordening Op Het Aanleggen Van Autoparkeerplaatsen En Fietsenstallingen Buiten De Openbare Weg’, gepubliceerd in het Belgisch Staatsblad op 08/05/2023 en van kracht sinds 18/05/2023, bepaalt voor "+(list(cats)||"de aangevraagde functies")+" gelegen "+lig+" de volgende regels:");
+ var R=[],q=function(k){return has("n_",k)};
+ if(q("mg_s"))R.push("per woning kleiner dan 60 m² nvo: "+(kern?"geen autoparkeerplaats":"1 parkeerplaats voor auto")+" en 2 fietsenstallingen");
+ if(q("mg_l"))R.push("per woning van 60 m² nvo of groter: "+(kern?"geen autoparkeerplaats":"1 parkeerplaats voor auto")+" en 3 fietsenstallingen");
+ if((q("mg_s")||q("mg_l"))&&!kern)R.push("per begonnen schijf van 3 woningen: 1 bijkomende autoparkeerplaats");
+ if(q("eg_a"))R.push("eengezinswoning in aaneengesloten bebouwing met gevelbreedte kleiner dan 7 m: geen autoparkeerplaats en 3 fietsenstallingen");
+ if(q("eg_o"))R.push("andere eengezinswoning: "+(kern?"geen autoparkeerplaats":"1 parkeerplaats voor auto")+" en 3 fietsenstallingen");
+ if(q("so_s")||q("so_l"))R.push("sociale woning of verhuring aan een sociaal verhuurkantoor: "+(kern?"geen autoparkeerplaats":"0,5 parkeerplaats voor auto per woning")+" en "+(q("so_s")&&q("so_l")?"2 (< 60 m² nvo) of 3 (≥ 60 m² nvo)":q("so_s")?"2":"3")+" fietsenstallingen per woning");
+ [1,2].forEach(function(t){var sz=t==1?15:5,t1="studentenhuisvesting type "+t+(t==1?" (met samenwerkingsovereenkomst)":" (zonder samenwerkingsovereenkomst)");
+  if(q("k"+t+"_s"))R.push("kamers kleiner dan 18 m² nvo, "+t1+": "+(N.rooms<=3||kot||kern?"geen autoparkeerplaats":"1 autoparkeerplaats per begonnen schijf van "+sz+" kamers")+" en 1 fietsenstalling per kamer");
+  if(q("k"+t+"_l"))R.push("kamers van 18 m² nvo of groter, "+t1+": "+(N.rooms<=3||kot||kern?"geen autoparkeerplaats":"2 autoparkeerplaatsen per begonnen schijf van "+sz+" kamers")+" en 2 fietsenstallingen per kamer")});
+ T.push(R.map(function(r){return "• "+r}).join("\n"));
+ if(N.rooms>0&&N.rooms<=3&&!kern)T.push("Voor een gebouw met maximaal 3 kamers is geen autoparkeerplaats vereist.");
+ if(kot&&N.rooms>0)T.push("De kamers worden opgedeeld met een tijdelijke vergunning (kotmadam-formule) en zijn vrijgesteld van autoparkeerplaatsen zolang deze tijdelijke vergunning loopt.");
+ if(!nieuw){
+  T.push("Bij gebouwen waarbij het aantal woongelegenheden met of zonder volumewijziging wordt gewijzigd, of waar een functiewijziging of verbouwing plaatsvindt, wordt ook het aantal autoparkeerplaatsen en fietsenstallingen berekend voor de reeds vergunde (of vergund geachte) toestand, volgens de tabel onder 5.3 in de verordening. Dit aantal wordt afgetrokken van de parkeernorm voor de toestand zoals aangevraagd.");
+  T.push("Aangevraagde toestand: "+N.car+" auto en "+N.bike+" fiets"+(N.det.length?" ("+N.det.join("; ")+")":"")+".\nVergunde toestand: "+O.car+" auto en "+O.bike+" fiets"+(O.det.length?" ("+O.det.join("; ")+")":"")+".")}
+ else if(N.det.length)T.push("Berekening: "+N.det.join("; ")+".");
+ T.push("In totaal dienen "+(car?car+" autoparkeerplaats"+(car>1?"en":""):"geen autoparkeerplaatsen")+" en "+bike+" fietsenstalling"+(bike!=1?"en":"")+" voorzien te worden"+(big?", waarvan "+big+" voor buitenmaatse fietsen":"")+".");
+ var spl=kern?"Het pand is gelegen in kernwinkelgebied zodat autostaanplaatsen op eigen terrein niet voorzien dienen te worden.":"";
+ if(spl)T.push(spl);
+ var adr=$("adres").value.trim();
+ if(bike>0){
+  if(fr=="eigen")T.push("De "+bike+" fietsenstallingen worden voorzien op eigen terrein, overdekt, gelijkvloers en dicht bij de ingang, conform de kwaliteitseisen onder 5.2 van de verordening.");
+  else if(fr=="ander")T.push("Het perceel en gebouw geven niet de mogelijkheid om een fietsenstalling op het perceel aan te bieden. Conform art. 6.3 van de verordening is er echter een fietsenstalling voorzien op korte afstand van het pand"+($("floc").value.trim()?", namelijk "+$("floc").value.trim():"")+". Hier zullen "+bike+" fietsenstaanplaatsen voorzien worden."+($("feig").checked?" Het perceel is in volle eigendom van de aanvrager.":"")+($("fak").checked?" Een akkoord met de eigenaar kan voorgelegd worden.":""));
+  else T.push("Een gemotiveerde afwijking wordt gevraagd voor het niet aanleggen van de fietsenstallingen. Conform art. 6.5 van de verordening wordt in dat geval de door het belastingreglement opgelegde belasting betaald.")}
+ if(car>0){
+  if(ar=="eigen")T.push("De "+car+" autoparkeerplaatsen worden voorzien op eigen terrein, conform de kwaliteitseisen onder 5.2 van de verordening.");
+  else if(ar=="ander")T.push("Conform art. 6.2 van de verordening worden de "+car+" autoparkeerplaatsen niet op eigen terrein aangelegd, maar op een ander perceel"+($("aloc").value.trim()?" ("+$("aloc").value.trim()+")":"")+" op maximaal 1000 m loopafstand van het bouwperceel, dat in volle eigendom van de aanvrager is.");
+  else{
+   var A=[],txt=[
+   "Het ontsluiten van de site met de wagen is niet mogelijk of niet gewenst, zonder onaanvaardbare impact op de kwaliteit van de omgeving;",
+   "Het bovengronds aanleggen van de parkeerplaatsen in het binnengebied doet afbreuk aan de kwaliteit van het binnengebied en gaat in tegen de regel dat in tuinzone niet geparkeerd mag worden;",
+   "Het ondergronds aanleggen van de parkeerplaatsen is evenmin wenselijk omdat de toegangshelling een even grote impact heeft als eventuele bovengrondse parkeerplaatsen;",
+   "Het gebouw is gelegen op wandelafstand van alle centrumfuncties;",
+   "Het beleid van de Stad Leuven staat haaks op het creëren van extra private parkeerplaatsen in het centrum. Men wil auto’s zoveel mogelijk vermijden in het centrum door onder meer in te zetten op parkeren aan de rand van de stad om vervolgens met de bus naar het centrum te gaan, alsook door het openbaar vervoer in het algemeen;",
+   "Uit de mobiscore blijkt dat alle voorzieningen zeer goed bereikbaar zijn waardoor het fietsverkeer de voornaamste wijze van transport zal zijn. Uit de mobiscore blijkt tevens een goed aanbod van openbaar vervoer."];
+   document.querySelectorAll(".arg").forEach(function(c,i){if(c.checked)A.push(txt[i])});
+   $("extra").value.split("\n").forEach(function(x){x=x.trim();if(x)A.push(x.replace(/[;.]?$/,";"))});
+   if(A.length)A[A.length-1]=A[A.length-1].replace(/;$/,".");
+   T.push("Een gemotiveerde afwijking wordt aangevraagd in deze omgevingsvergunning voor het niet voorzien van de nodige autoparkeerplaatsen conform de parkeerverordening van de Stad Leuven"+(cats.length?" en dit voor "+list(cats):"")+" (art. 6.1 van de verordening). Het bereikbaarheidsprofiel conform het richtlijnenboek MOBER is aan het gemotiveerd verzoek toegevoegd.\nDe afwijking is te verantwoorden om verschillende redenen:\n"+A.map(function(x){return "• "+x}).join("\n"))}}
+ var o=$("out");if(document.activeElement!==o||!o.dataset.edited)o.value=T.join("\n\n");
+}
+document.querySelectorAll("input,select,textarea").forEach(function(e){if(e.id!="out")e.addEventListener("input",function(){$("out").dataset.edited="";build()})});
+$("out").addEventListener("input",function(){$("out").dataset.edited="1"});
+$("copy").addEventListener("click",function(){var o=$("out");o.select();var ok=false;
+ try{ok=document.execCommand("copy")}catch(e){}
+ if(!ok&&navigator.clipboard){navigator.clipboard.writeText(o.value).then(function(){$("msg").textContent="Gekopieerd"});return}
+ $("msg").textContent=ok?"Gekopieerd":"Selecteer de tekst en kopieer met Ctrl+C"});
+$("n_mg_s").value=5;
+build();
+</script>
+</body>
+</html>
